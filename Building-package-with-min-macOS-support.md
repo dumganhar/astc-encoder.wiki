@@ -1,8 +1,15 @@
+## How to make a package for mac with min version os support
+
 ```bash
+
 mkdir build
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../ -DASTCENC_PACKAGE=universal .. -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
 make install package -j8
 ```
+
+The distribution package is `astcenc-4.6.1-macos-universal.zip`, `4.6.1` is the current version code.
+
+## Checking the min version of the binary
 
 ```bash
 otool -l ./Source/astcenc   | grep -A5 -B1 -m1 "LC_VERSION_MIN_MACOSX"
