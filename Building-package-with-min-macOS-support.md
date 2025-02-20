@@ -12,7 +12,10 @@ The distribution package is `astcenc-4.6.1-macos-universal.zip`, `4.6.1` is the 
 ## Checking the min version of the binary
 
 ```bash
-otool -l ./Source/astcenc   | grep -A5 -B1 -m1 "LC_VERSION_MIN_MACOSX"
+# x86_64 min version is 10.13
+otool -l ./Source/astcenc   | grep -A5 -B1 -m1 "LC_VERSION_MIN_MACOSX" 
+# arm64 min version is 11.0
+otool -l ./Source/astcenc   | grep -A5 -B1 -m1 "LC_BUILD_VERSION"
 ```
 
 The output should be: 
